@@ -37,7 +37,7 @@ Route (API Handler)
 
 ```bash
 # 1. Clone & install
-git clone <repo-url>
+git clone https://github.com/narujib/on-site
 cd on-site
 npm install
 
