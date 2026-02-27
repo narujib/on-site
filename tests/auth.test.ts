@@ -3,7 +3,6 @@ import jwt from "jsonwebtoken";
 import { testPrisma, cleanDatabase } from "./setup";
 
 const JWT_SECRET = "test-jwt-secret-key";
-const API_BASE = "http://localhost:3000/api";
 
 // Helper: create user directly in DB
 async function createTestUser(
@@ -17,7 +16,7 @@ async function createTestUser(
   });
 }
 
-// Helper: generate token
+// Helper: generate token (using jsonwebtoken for test environment)
 function generateTestToken(userId: string, role: string) {
   return jwt.sign({ userId, role }, JWT_SECRET, { expiresIn: "1d" });
 }

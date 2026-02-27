@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifyToken } from "@/lib/jwt";
+import { jwtVerify } from "jose";
 
-export function middleware(req: NextRequest) {
+const JWT_SECRET = new TextEncoder().encode(
+  process.env.JWT_SECRET || "super-secret-jwt-key-change-in-production"
+);
+
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // Only protect /api/orders routes
@@ -20,12 +24,12 @@ export function middleware(req: NextRequest) {
   const token = authHeader.split(" ")[1];
 
   try {
-    const decoded = verifyToken(token);
+    const { payload } = await jwtVerify(token, JWT_SECRET);
 
     // Attach user info to request headers for downstream use
     const requestHeaders = new Headers(req.headers);
-    requestHeaders.set("x-user-id", decoded.userId);
-    requestHeaders.set("x-user-role", decoded.role);
+    requestHeaders.set("x-user-id", payload.userId as string);
+    requestHeaders.set("x-user-role", payload.role as string);
 
     return NextResponse.next({
       request: {

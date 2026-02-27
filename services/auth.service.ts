@@ -59,7 +59,7 @@ export async function loginUser(data: LoginInput) {
     throw new UnauthorizedError("Invalid email or password");
   }
 
-  const token = generateToken(user);
+  const token = await generateToken(user);
 
   return { token };
 }

@@ -7,7 +7,7 @@ const config: Config = {
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/$1",
   },
-  setupFilesAfterEnv: [],
+  transformIgnorePatterns: ["/node_modules/(?!jose)"],
   testTimeout: 30000,
 };
 

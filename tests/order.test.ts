@@ -98,7 +98,7 @@ describe("Order Tests", () => {
 
   // --- Unauthorized ---
 
-  test("Unauthorized - missing token should not verify", () => {
+  test("Unauthorized - invalid token should not verify", () => {
     expect(() => {
       jwt.verify("invalid-token", JWT_SECRET);
     }).toThrow();

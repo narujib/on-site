@@ -46,7 +46,7 @@ export function withErrorHandler(handler: RouteHandler): RouteHandler {
   };
 }
 
-export function getUserFromRequest(req: NextRequest) {
+export async function getUserFromRequest(req: NextRequest) {
   // Primary: read from middleware-injected headers
   const userId = req.headers.get("x-user-id");
   const role = req.headers.get("x-user-role");

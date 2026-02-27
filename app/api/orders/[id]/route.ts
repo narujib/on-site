@@ -8,14 +8,14 @@ import {
 } from "@/services/order.service";
 
 export const GET = withErrorHandler(async (req: NextRequest, context) => {
-  const user = getUserFromRequest(req);
+  const user = await getUserFromRequest(req);
   const { id } = await context.params;
   const order = await getOrderById(user, id);
   return successResponse(order);
 });
 
 export const PUT = withErrorHandler(async (req: NextRequest, context) => {
-  const user = getUserFromRequest(req);
+  const user = await getUserFromRequest(req);
   const { id } = await context.params;
   const body = await req.json();
   const order = await updateOrder(user, id, body);
@@ -23,7 +23,7 @@ export const PUT = withErrorHandler(async (req: NextRequest, context) => {
 });
 
 export const DELETE = withErrorHandler(async (req: NextRequest, context) => {
-  const user = getUserFromRequest(req);
+  const user = await getUserFromRequest(req);
   const { id } = await context.params;
   const result = await deleteOrder(user, id);
   return successResponse(result);
