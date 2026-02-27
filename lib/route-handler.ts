@@ -23,6 +23,15 @@ export function withErrorHandler(handler: RouteHandler): RouteHandler {
 }
 
 export function getUserFromRequest(req: NextRequest) {
+  // Primary: read from middleware-injected headers
+  const userId = req.headers.get("x-user-id");
+  const role = req.headers.get("x-user-role");
+
+  if (userId && role) {
+    return { userId, role };
+  }
+
+  // Fallback: parse Authorization header directly
   const authHeader = req.headers.get("authorization");
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     throw new UnauthorizedError("Missing or invalid authorization header");
