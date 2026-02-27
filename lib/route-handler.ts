@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { AppError, UnauthorizedError } from "./errors";
 import { errorResponse } from "./api-response";
 import { verifyToken } from "./jwt";
+import { logRequest } from "./logger";
 
 type RouteHandler = (
   req: NextRequest,
@@ -10,9 +11,32 @@ type RouteHandler = (
 
 export function withErrorHandler(handler: RouteHandler): RouteHandler {
   return async (req, context) => {
+    const userId = req.headers.get("x-user-id") || null;
+
     try {
-      return await handler(req, context);
+      const response = await handler(req, context);
+
+      logRequest({
+        user_id: userId,
+        endpoint: req.nextUrl.pathname,
+        method: req.method,
+        status: response.status,
+        timestamp: new Date().toISOString(),
+      });
+
+      return response;
     } catch (error) {
+      const statusCode =
+        error instanceof AppError ? error.statusCode : 500;
+
+      logRequest({
+        user_id: userId,
+        endpoint: req.nextUrl.pathname,
+        method: req.method,
+        status: statusCode,
+        timestamp: new Date().toISOString(),
+      });
+
       if (error instanceof AppError) {
         return errorResponse(error.message, error.statusCode);
       }
